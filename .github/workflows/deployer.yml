@@ -1,0 +1,43 @@
+# À chaque push : teste, construit, puis range le site prêt à servir dans la branche « ovh ».
+# L'hébergement OVH doit être relié à cette branche-là, pas à main.
+#
+# Une branche « claude/... » (session Claude dans le cloud) est d'abord réunie avec main, puis enregistrée
+# dans main si tout passe. À la première étape qui échoue, ni main ni le site ne bougent.
+name: Déployer
+
+on:
+  push:
+    branches: [main, master, 'claude/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deployer
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # l'historique complet, pour pouvoir fusionner
+      - name: Réunir avec main
+        if: startsWith(github.ref, 'refs/heads/claude/')
+        run: |
+          git config user.name "Lofity"
+          git config user.email "actions@users.noreply.github.com"
+          git merge --no-edit origin/main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Enregistrer dans main
+        if: startsWith(github.ref, 'refs/heads/claude/')
+        run: git push origin HEAD:main
+      - name: Publier dans la branche ovh
+        run: bash .github/publier.sh
