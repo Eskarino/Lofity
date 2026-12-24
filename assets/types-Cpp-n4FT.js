@@ -1,0 +1,1 @@
+var e=[`accords`,`basse`,`batterie`,`melodie`,`texture`];function t(e){return e}function n(e){return e}var r=e=>e,i={maj7:[0,4,7,11],maj9:[0,4,7,11,14],"6/9":[0,4,7,9,14],m7:[0,3,7,10],m9:[0,3,7,10,14],m11:[0,3,10,14,17],m7b5:[0,3,6,10],7:[0,4,7,10],9:[0,4,7,10,14],13:[0,4,10,14,21],"7b9":[0,4,7,10,13],dim7:[0,3,6,9]};export{n as a,t as i,i as n,r,e as t};

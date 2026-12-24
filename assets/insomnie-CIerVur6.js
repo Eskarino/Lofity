@@ -1,0 +1,1 @@
+import{r as e}from"./types-Cpp-n4FT.js";var t=e({id:`insomnie`,nom:`Insomnie`,frequence:.8,mesures:[[[9,`m11`]],[[2,`m9`]],[[5,`maj9`]],[[4,`7b9`]]],repos:[9,`m9`]});export{t as default};

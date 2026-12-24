@@ -1,0 +1,1 @@
+import{r as e}from"./types-Cpp-n4FT.js";var t=e({id:`fin-de-journee`,nom:`Fin de journée`,frequence:.9,mesures:[[[0,`maj9`]],[[9,`m9`]],[[2,`m9`]],[[7,`13`]]],repos:[0,`6/9`]});export{t as default};

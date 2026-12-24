@@ -1,0 +1,1 @@
+import{r as e}from"./types-Cpp-n4FT.js";var t=e({id:`deux-cinq-un`,nom:`Deux-cinq-un`,frequence:1,mesures:[[[2,`m9`]],[[7,`13`]],[[0,`maj9`]],[[9,`m9`]]],repos:[0,`maj9`]});export{t as default};

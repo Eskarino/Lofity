@@ -1,0 +1,1 @@
+import{a as e}from"./types-Cpp-n4FT.js";var t=e({id:`souffle-de-cassette`,nom:`Souffle de cassette`,role:`texture`,frequence:.6,duree:8,remplir(e,t,n){let r=0;for(let t=0;t<e.length;t++)e[t]=(r+=(n.entre(-1,1)-r)*.4)*.011}});export{t as default};

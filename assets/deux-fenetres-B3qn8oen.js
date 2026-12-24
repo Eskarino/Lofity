@@ -1,0 +1,1 @@
+import{r as e}from"./types-Cpp-n4FT.js";var t=e({id:`deux-fenetres`,nom:`Deux fenêtres`,frequence:.8,mesures:[[[0,`maj9`]],[[5,`maj9`]]],repos:[0,`6/9`]});export{t as default};
