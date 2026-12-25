@@ -66,9 +66,13 @@ Types : `maj7`, `maj9`, `6/9`, `m7`, `m9`, `m11`, `m7b5`, `7`, `9`, `13`, `7b9`,
 
 ## L'utiliser dans un autre projet
 
+Le site publie `lofity.js`, qu'un autre site peut charger directement. [Pixity](https://pixity.tibop.fr) fait comme ça : un instrument ajouté ici s'entend là-bas aussitôt.
+
 ```ts
-import { creerLofity } from './lofity'
+const { creerLofity } = await import('https://lofity.tibop.fr/lofity.js')
 const musique = await creerLofity()
 musique.jouer(42) // depuis un clic : les navigateurs l'exigent
 musique.regler({ pluie: 0.8, energie: 0.2, lumiere: 0.3 })
 ```
+
+Ces noms sont utilisés en ligne : en ajouter, oui ; les renommer ou les retirer casserait la musique de Pixity (`tests/porte.test.ts` y veille).

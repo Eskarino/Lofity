@@ -4,7 +4,7 @@ Générateur de musique lofi, sans fin, dans le navigateur. TypeScript, Web Audi
 
 Le `README.md` explique comment ajouter un instrument, une suite d'accords ou une texture : le lire avant d'ajouter quoi que ce soit, et le tenir à jour.
 
-Petit frère de Pixity, une ville pixel art vivante (https://github.com/Eskarino/pixity, souvent à côté dans `../Pixity`). Même esprit : en cas de doute sur une façon de faire, regarder comment Pixity a résolu la question. Les deux projets restent indépendants ; `src/lofity.ts` est la porte par laquelle Pixity pourra un jour jouer cette musique.
+Petit frère de Pixity, une ville pixel art vivante (https://github.com/Eskarino/pixity, souvent à côté dans `../Pixity`). Même esprit : en cas de doute sur une façon de faire, regarder comment Pixity a résolu la question. Les deux projets restent indépendants ; `src/lofity.ts` est la porte par laquelle Pixity joue cette musique, chargée en direct depuis https://lofity.tibop.fr/lofity.js : ne jamais y renommer ou retirer quelque chose.
 
 ## Avec l'utilisateur
 

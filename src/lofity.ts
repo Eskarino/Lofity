@@ -4,6 +4,9 @@
  *   const musique = await creerLofity()
  *   musique.jouer(42)                          // depuis un clic
  *   musique.regler({ pluie: 0.8, energie: 0.2, lumiere: 0.3 })
+ *
+ * En ligne sur https://lofity.tibop.fr/lofity.js. Pixity s'en sert : ne rien y renommer ni retirer
+ * (`jouer`, `pause`, `reprendre`, `passer`, `regler`, `enLecture`, `surMorceau`).
  */
 import { chargerBibliotheque } from '@/moteur/registre'
 import { Lecteur } from '@/son/lecteur'
