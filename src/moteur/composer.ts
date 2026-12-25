@@ -53,8 +53,12 @@ export function concours<T extends { id: string; frequence: number }>(graine: nu
   return gagnant
 }
 
+/** Combien de graines la file d'attente parcourt : de 1 à 99 999. */
+export const NB_GRAINES = 99999
+/** Le saut n'a aucun diviseur commun avec NB_GRAINES : la file passe par toutes les graines avant d'en rejouer une. */
+const SAUT = 61802
 /** Le morceau qui suit celui-ci : la file d'attente aussi ne dépend que de la graine. */
-export const graineSuivante = (graine: number) => 1 + (hacher(graine, 'suivant') % 99999)
+export const graineSuivante = (graine: number) => 1 + ((graine - 1 + SAUT) % NB_GRAINES)
 
 /** `impose` force un truc ou une grille par son id (utilisé par le catalogue). */
 export function composer(graine: number, { trucs, grilles }: Bibliotheque, impose: Partial<Record<Role | 'grille', string>> = {}): Morceau {

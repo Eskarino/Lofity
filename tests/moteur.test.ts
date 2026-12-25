@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { composer, graineSuivante, type Bibliotheque } from '@/moteur/composer'
+import { composer, graineSuivante, NB_GRAINES, type Bibliotheque } from '@/moteur/composer'
 import { disposer } from '@/moteur/harmonie'
 import { chargerBibliotheque, verifierGrille, verifierTruc } from '@/moteur/registre'
 import type { DefGrille, DefTruc } from '@/moteur/types'
@@ -31,10 +31,18 @@ describe('graine', () => {
     expect(gagnes).toBeGreaterThan(5)
     expect(gagnes).toBeLessThan(40)
   })
-  it('la file d’attente ne tourne pas en rond trop vite', () => {
+  it('la file d’attente passe par toutes les graines avant d’en rejouer une', () => {
     const vues = new Set<number>()
-    for (let g = 1, i = 0; i < 100; i++, g = graineSuivante(g)) vues.add(g)
-    expect(vues.size).toBe(100)
+    let g = 1
+    for (let i = 0; i < NB_GRAINES; i++, g = graineSuivante(g)) vues.add(g)
+    expect(vues.size).toBe(NB_GRAINES)
+    expect(g).toBe(1)
+  })
+  it('une graine tapée à la main, même très grande, rejoint la file', () => {
+    for (const g of [99999, 100000, 999999]) {
+      expect(graineSuivante(g)).toBeGreaterThanOrEqual(1)
+      expect(graineSuivante(g)).toBeLessThanOrEqual(NB_GRAINES)
+    }
   })
 })
 
