@@ -29,10 +29,12 @@ export async function chargerBibliotheque(): Promise<Bibliotheque & { erreurs: s
   const erreurs: string[] = []
   async function charger<T extends { id: string }>(fichiers: Record<string, () => Promise<unknown>>, verifier: (t: T) => string[]) {
     const liste: T[] = []
-    for (const [fichier, lire] of Object.entries(fichiers).sort(([a], [b]) => (a < b ? -1 : 1))) {
+    // Tout est demandé en même temps, puis examiné dans l'ordre : l'attente ne grandit pas avec la bibliothèque.
+    const lus = Object.entries(fichiers).sort(([a], [b]) => (a < b ? -1 : 1)).map(([fichier, lire]) => ({ fichier, lu: lire().then((t) => () => t as T, (err) => () => { throw err }) }))
+    for (const { fichier, lu } of lus) {
       const court = fichier.replace('../', '')
       try {
-        const t = (await lire()) as T, problemes = verifier(t)
+        const t = (await lu)(), problemes = verifier(t)
         if (t?.id && liste.some((x) => x.id === t.id)) problemes.push(`l'id « ${t.id} » est déjà pris`)
         if (problemes.length) erreurs.push(...problemes.map((p) => `${court} : ${p}`))
         else liste.push(t)
@@ -40,7 +42,7 @@ export async function chargerBibliotheque(): Promise<Bibliotheque & { erreurs: s
     }
     return liste
   }
-  const trucs = await charger<DefTruc>(fichiersTrucs, verifierTruc), grilles = await charger<DefGrille>(fichiersGrilles, verifierGrille)
+  const [trucs, grilles] = await Promise.all([charger<DefTruc>(fichiersTrucs, verifierTruc), charger<DefGrille>(fichiersGrilles, verifierGrille)])
   for (const e of erreurs) console.error('[écarté]', e)
   return { trucs, grilles, erreurs }
 }
