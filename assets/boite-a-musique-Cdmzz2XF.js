@@ -1,0 +1,1 @@
+import{n,r}from"./phrases-D0ESEa_K.js";import{i as e}from"./types-Cpp-n4FT.js";var t=e({id:`boite-a-musique`,nom:`Boîte à musique`,role:`melodie`,frequence:.5,niveau:1.6,creer:n=>r(n,81),jouer:n,sonner(n,{h:r,v:e}){let t=n.freq(r);n.cloche({freq:t,ratio:3.98,eclat:.25*e,eteint:.12,niveau:e*.22,attaque:.002,declin:.55,relache:.6})}});export{t as default};

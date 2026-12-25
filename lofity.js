@@ -1,1 +1,1 @@
-import{r as e,t}from"./assets/lecteur-DjBHh1a7.js";async function n(){return new t(await e())}export{n as creerLofity};
+import{r as e,t}from"./assets/lecteur-CKrSrXg5.js";async function n(){return new t(await e())}export{n as creerLofity};
