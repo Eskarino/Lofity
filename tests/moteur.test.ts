@@ -106,3 +106,16 @@ describe('erreurs', () => {
     expect(verifierGrille({ id: 'x', mesures: [[[0, 'm42']]] } as unknown as DefGrille).join()).toContain('accord inconnu « m42 »')
   })
 })
+
+it('la mélodie ne tient jamais une note qui frotte contre un accord', () => {
+  for (const g of GRAINES) {
+    const m = ecrit(g), accords = m.mesures.flatMap((x, i) => x.accords.map((a) => ({ a, de: i * 4 + a.t, a_: i * 4 + a.t + a.d })))
+    for (const a of accords) expect(a.a.gamme.length).toBeGreaterThanOrEqual(4)
+    m.pistes.find((p) => p.truc.role === 'melodie')!.notes.forEach((l, i) => l.forEach((n) => {
+      for (const { a, de, a_ } of accords) {
+        const ensemble = Math.min(i * 4 + n.t + n.d, a_) - Math.max(i * 4 + n.t, de)
+        if (ensemble > 0.3) expect(a.classes, `graine ${g}, mesure ${i}`).not.toContain((n.h + 11) % 12)
+      }
+    }))
+  }
+})

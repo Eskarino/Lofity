@@ -8,6 +8,7 @@ Petit frère de Pixity, une ville pixel art vivante (https://github.com/Eskarino
 
 ## Avec l'utilisateur
 
+- `BACKLOG.md` liste ce qui reste à faire, de son côté et du tien : le lire en début de session, le tenir à jour.
 - Répondre en français, en tutoyant, sans jargon inutile, ni informatique ni musical. Il teste souvent depuis son téléphone.
 - « Ajoute X » veut dire : le faire, le tester, le mettre en ligne, puis donner le lien. Pour un son, donner le lien du catalogue qui le fait entendre seul.
 - Claude ne peut pas écouter. Le dire, mesurer ce qui se mesure, et demander ce que ça donne à l'oreille.

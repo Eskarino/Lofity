@@ -5,7 +5,7 @@ export default definirInstrument({
   nom: 'Flûte',
   role: 'melodie',
   frequence: 0.7,
-  niveau: 1.15,
+  niveau: 1,
 
   creer: (alea) => inventerChant(alea, 74),
   jouer: chanter,

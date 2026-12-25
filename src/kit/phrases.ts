@@ -38,6 +38,7 @@ const plusProche = (h: number, classes: number[]) => {
   for (let e = 0; e < 12; e++) for (const s of [-e, e]) if (classes.includes((((h + s) % 12) + 12) % 12)) return h + s
   return h
 }
+const jure = (h: number, a: Accord) => !a.gamme.includes(((h % 12) + 12) % 12)
 /** Avance de quelques marches dans la gamme. */
 function marcher(h: number, pas: number, gamme: number[]) {
   for (let reste = Math.abs(pas); reste > 0; ) { h += Math.sign(pas); if (gamme.includes(((h % 12) + 12) % 12)) reste-- }
@@ -56,9 +57,14 @@ export function chanter(m: Mesure, c: Chant, alea: Alea): Note[] {
     h = marcher(h, p.pas, accord.gamme)
     if (!ici) continue
     // Sur les appuis et les notes tenues, on se pose sur une note de l'accord.
-    if (p.d >= 1 || p.t % 2 === 0) h = plusProche(h, accord.classes)
+    if (p.d >= 1 || p.t % 2 === 0) h = plusProche(h, accord.classes.filter((c) => accord.gamme.includes(c)))
     if (alea.chance(0.08)) continue
-    notes.push({ t: p.t - debut, d: Math.min(p.d, 4.5 - (p.t - debut)) * 0.95, h, v: p.v * (0.75 + m.energie * 0.25) })
+    const t = p.t - debut
+    let d = Math.min(p.d, 4.5 - t) * 0.95
+    // Si la note jure avec l'accord qui arrive, on la lâche au changement.
+    const change = m.accords.find((a) => a.t > t && a.t < t + d && jure(h, a))?.t ?? (t + d > 4 && jure(h, m.ensuite) ? 4 : undefined)
+    if (change !== undefined) d = change - t
+    notes.push({ t, d, h, v: p.v * (0.75 + m.energie * 0.25) })
   }
   return notes
 }
